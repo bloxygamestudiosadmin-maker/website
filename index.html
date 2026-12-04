@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloxy Games Studios</title>
+<meta name="description" content="Bloxy Games Studios - Roblox game development. Play Friendship and The Ultimate Obby.">
+<link rel="icon" href="Bloxy%20Games%20studios%20logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<!-- TrustBox script -->
+<script type="text/javascript" src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
+<!-- End TrustBox script -->
+<style>
+  :root { --orange:#ff8a1f; --blue:#6fd0ff; --ink:#17233f; --white:#fff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); min-height:100vh;
+    background:linear-gradient(135deg,#6fd0ff,#d4f1ff,#ffe0b3,#ffa94d,#ffe0b3,#6fd0ff);
+    background-size:400% 400%; animation:bgShift 18s ease-in-out infinite; overflow-x:hidden;
+  }
+  /* Colour-changing background */
+  @keyframes bgShift {
+    0%,100% { background-position:0% 50%; }
+    50%     { background-position:100% 50%; }
+  }
+  /* Stud pattern */
+  body::before {
+    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background-image:radial-gradient(circle, rgba(255,255,255,.35) 9px, transparent 10px);
+    background-size:44px 44px;
+  }
+  .blocks { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .blocks span {
+    position:absolute; bottom:-90px; border:4px solid var(--ink); border-radius:8px;
+    opacity:.35; animation:rise linear infinite;
+  }
+  @keyframes rise { to { transform:translateY(-120vh) rotate(360deg); } }
+
+  .wrap { width:min(1040px, 100% - 32px); margin:0 auto; }
+  .block {
+    background:var(--white); border:4px solid var(--ink); border-radius:12px;
+    box-shadow:8px 8px 0 var(--ink);
+  }
+  h1,h2,h3,.num { font-family:'Lilita One','Fredoka',sans-serif; font-weight:400; }
+  h2 { font-size:clamp(2rem,5vw,2.8rem); text-align:center; margin-bottom:28px; }
+  section { padding:44px 0; }
+
+  /* Header */
+  header { position:sticky; top:0; z-index:10; background:var(--white); border-bottom:4px solid var(--ink); }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-family:'Lilita One',sans-serif; font-size:1.3rem; }
+  .brand img { height:52px; width:auto; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; }
+  nav a {
+    text-decoration:none; color:var(--ink); font-weight:700; padding:7px 14px;
+    border:3px solid var(--ink); border-radius:8px; background:var(--blue); box-shadow:3px 3px 0 var(--ink);
+  }
+  nav a:nth-child(even) { background:var(--orange); }
+
+  /* Buttons */
+  .btn {
+    display:inline-block; text-decoration:none; color:var(--ink); font-weight:700; font-size:1.1rem;
+    padding:13px 24px; border:4px solid var(--ink); border-radius:10px;
+    background:var(--orange); box-shadow:5px 5px 0 var(--ink); transition:transform .12s, box-shadow .12s;
+  }
+  .btn.alt { background:var(--blue); }
+  .btn:hover, nav a:hover { transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink); }
+  .btn:active, nav a:active { transform:translate(4px,4px); box-shadow:1px 1px 0 var(--ink); }
+  a:focus-visible { outline:4px dashed var(--ink); outline-offset:4px; }
+  .actions { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+
+  /* Hero */
+  .hero { text-align:center; padding:56px 0 36px; }
+  .hero h1 {
+    font-size:clamp(2.6rem,9vw,5.4rem); line-height:1.02; color:var(--white);
+    -webkit-text-stroke:10px var(--ink); paint-order:stroke fill; text-shadow:0 8px 0 var(--ink);
+  }
+  .hero h1 em { font-style:normal; color:var(--orange); display:block; }
+  .hero p { font-size:1.25rem; font-weight:600; margin:22px auto 28px; max-width:560px; }
+
+  /* Stats */
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .stat { text-align:center; padding:22px 10px; }
+  .stat:nth-child(1) { background:var(--orange); }
+  .stat:nth-child(2) { background:var(--blue); }
+  .num { font-size:clamp(2.2rem,6vw,3.4rem); display:block; }
+  .stat small { font-size:1.05rem; font-weight:700; }
+
+  /* Games */
+  .games { display:grid; grid-template-columns:repeat(2,1fr); gap:30px; margin-bottom:34px; }
+  .game { overflow:hidden; display:flex; flex-direction:column; transition:transform .2s; }
+  .game:hover { transform:translateY(-6px); }
+  .thumb { aspect-ratio:16/9; background:linear-gradient(135deg,var(--orange),var(--blue)); border-bottom:4px solid var(--ink); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .game-body { padding:20px; display:flex; flex-direction:column; gap:12px; flex:1; }
+  .game h3 { font-size:1.7rem; }
+  .visits { align-self:flex-start; font-weight:700; background:#e6f7ff; border:3px solid var(--ink); border-radius:8px; padding:6px 12px; }
+  .game .btn { margin-top:auto; text-align:center; }
+
+  /* About + review */
+  .panel { padding:34px 26px; text-align:center; }
+  .panel p { max-width:620px; margin:0 auto 24px; font-size:1.15rem; line-height:1.6; }
+  .trust { max-width:460px; margin:0 auto; }
+
+  footer { background:var(--ink); color:var(--white); text-align:center; padding:28px 16px; margin-top:40px; }
+  footer a { color:var(--blue); margin:0 9px; font-weight:600; }
+  footer p { margin-top:12px; font-size:.9rem; }
+
+  /* Scrolling banner */
+  .ticker { background:var(--ink); color:var(--white); overflow:hidden; white-space:nowrap; border-bottom:4px solid var(--orange); }
+  .ticker div { display:inline-flex; animation:slide 24s linear infinite; }
+  .ticker span { padding:9px 0; font-weight:700; }
+  .ticker span::after { content:"■"; color:var(--orange); margin:0 28px; }
+  @keyframes slide { to { transform:translateX(-50%); } }
+
+  .intro { text-align:center; font-size:1.15rem; font-weight:600; margin:-18px 0 28px; }
+  section[id] { scroll-margin-top:90px; }
+  /* Load in as you scroll */
+  .reveal { opacity:0; translate:0 40px; }
+  .reveal.show { opacity:1; translate:0 0; transition:opacity .6s ease, translate .6s ease, transform .2s; }
+
+  /* Top game extras */
+  .thumb { position:relative; }
+  .rank { position:absolute; top:12px; left:12px; z-index:1; font-family:'Lilita One',sans-serif; font-size:1.2rem;
+    background:var(--orange); border:3px solid var(--ink); border-radius:8px; padding:4px 12px; box-shadow:3px 3px 0 var(--ink); }
+  .tag { align-self:flex-start; font-size:.85rem; font-weight:700; background:var(--blue); border:3px solid var(--ink); border-radius:20px; padding:3px 12px; }
+  .info { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .info div { border:3px solid var(--ink); border-radius:8px; background:#e6f7ff; padding:8px; text-align:center; font-size:.85rem; font-weight:600; }
+  .info b { display:block; font-size:1.35rem; overflow-wrap:anywhere; }
+  .likes { font-weight:700; }
+  .likes-top { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
+  .bar { height:18px; border:3px solid var(--ink); border-radius:20px; background:#d5dbe5; overflow:hidden; }
+  .bar i { display:block; height:100%; width:0; background:#39c46b; transition:width 1s ease; }
+  .bar.rated { background:#ff6b5e; }
+
+  .skip { position:absolute; left:-999px; background:var(--white); padding:10px; z-index:20; }
+  .skip:focus { left:8px; top:8px; }
+
+  /* Review cards */
+  .reviews { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:34px; }
+  .review { padding:22px; display:flex; flex-direction:column; gap:12px; overflow-wrap:anywhere; }
+  .review.empty { border-style:dashed; box-shadow:none; text-align:center; }
+  .stars { color:var(--orange); font-size:1.5rem; letter-spacing:3px; -webkit-text-stroke:1px var(--ink); }
+  .review.empty .stars { color:#c9d1dc; -webkit-text-stroke:0; }
+  .review footer { all:unset; margin-top:auto; font-weight:700; }
+
+  .foot { display:flex; justify-content:center; gap:8px 4px; flex-wrap:wrap; }
+
+  @media (max-width:800px) {
+    .reviews { grid-template-columns:1fr; }
+  }
+  @media (max-width:700px) {
+    .games { grid-template-columns:1fr; }
+    section { padding:32px 0; }
+    .hero { padding:36px 0 24px; }
+    .stats { gap:10px; }
+    .stat { padding:16px 4px; box-shadow:5px 5px 0 var(--ink); }
+    .num { font-size:clamp(1.6rem,8vw,2.4rem); }
+    .stat small { font-size:.8rem; }
+    .nav { justify-content:center; gap:8px; padding:8px 0; }
+    .brand img { height:40px; }
+    .brand span { font-size:1.1rem; }
+    nav { display:grid; grid-template-columns:repeat(4,auto); gap:6px; width:100%; }
+    nav a { text-align:center; padding:9px 4px; font-size:.85rem; display:flex; align-items:center; justify-content:center; }
+    header { position:static; }
+    section[id] { scroll-margin-top:0; }
+    .actions .btn, .panel .btn { width:100%; text-align:center; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, body { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+    .blocks { display:none; }
+  }
+  /* Phone extras */
+  @media (max-width:700px) {
+    header { position:sticky; }
+    .brand { width:100%; justify-content:center; }
+    .brand img { height:34px; }
+    nav a { min-height:44px; }
+    section[id] { scroll-margin-top:115px; }
+    .btn { min-height:52px; }
+    .game .btn { width:100%; }
+    .blocks span:nth-child(n+7) { display:none; }
+    .foot { display:grid; grid-template-columns:1fr 1fr; }
+    .foot a { padding:11px 0; margin:0; }
+  }
+  /* Short screens, e.g. a phone turned sideways */
+  @media (max-height:500px) { header { position:static; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+
+<div class="blocks" id="blocks" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <img src="Bloxy%20Games%20studios%20logo.png" alt="Bloxy Games Studios logo">
+      <span>Bloxy Games Studios</span>
+    </a>
+    <!-- Header links: change the href to point somewhere else -->
+    <nav>
+      <a href="https://bloxygames.com/pages/about-us">About</a>
+      <a href="https://bloxygames.com/pages/play-now">Games</a>
+      <a href="https://bloxygames.com/pages/help-center">Help Center</a>
+      <a href="https://bloxygames.com/pages/news">News</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div id="ticker"><span>Play Friendship</span><span>Play Ultimate Obby</span><span>Join our Discord</span><span>Est. 2025</span></div>
+</div>
+
+<main id="top" class="wrap">
+
+  <!-- 1. Title and picture -->
+  <section class="hero">
+    <h1>Bloxy Games <em>Studios</em></h1>
+    <p>Roblox obbies, horror adventures and more. Jump in and play.</p>
+    <div class="actions">
+      <a class="btn" href="#games">Play our games</a>
+      <a class="btn alt" href="https://discordapp.com/invite/QET7v3FKjv" target="_blank" rel="noopener">Join our Discord</a>
+    </div>
+  </section>
+
+  <!-- 2. Stats -->
+  <section aria-label="Studio stats">
+    <div class="stats">
+      <div class="block stat"><span class="num" id="totalVisits" data-count="1500">1,500</span><small>Game visits</small></div>
+      <div class="block stat"><span class="num" data-count="400">400</span><small>Members</small></div>
+      <div class="block stat"><span class="num">2025</span><small>Established</small></div>
+    </div>
+  </section>
+
+  <!-- 3. Top games -->
+  <section id="games">
+    <h2>Top Games</h2>
+    <p class="intro">Pick a game and jump straight in.</p>
+    <div class="games">
+      <article class="block game" data-place="125825115569418">
+        <div class="thumb"><span class="rank">#1</span><img src="https://i.postimg.cc/d0JNd4b6/Thumbnail-1-Outside.jpg" alt="Friendship thumbnail" loading="lazy" onerror="this.remove()"></div>
+        <div class="game-body">
+          <span class="tag">👻 Horror</span>
+          <h3>Friendship</h3>
+          <p>A classic Roblox horror game. Stop the Bloxy Cola from spreading and save the world!</p>
+          <div class="info">
+            <div><b data-stat="visits">…</b>Total visits</div>
+            <div><b data-stat="playing">…</b>Playing now</div>
+          </div>
+          <div class="likes">
+            <div class="likes-top"><span>👍 Like ratio</span><span data-stat="ratio">…</span></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <a class="btn" href="https://www.roblox.com/games/125825115569418" target="_blank" rel="noopener">▶ Play now</a>
+        </div>
+      </article>
+      <article class="block game" data-place="72435842431675">
+        <div class="thumb"><span class="rank">#2</span><img src="https://i.postimg.cc/hGbWRJB6/Screenshot-2026-03-04-220200.png" alt="Ultimate Obby thumbnail" loading="lazy" onerror="this.remove()"></div>
+        <div class="game-body">
+          <span class="tag">🏃 Obby</span>
+          <h3>Ultimate Obby</h3>
+          <p>A multi-world obby with different themes, stages and worlds.</p>
+          <div class="info">
+            <div><b data-stat="visits">…</b>Total visits</div>
+            <div><b data-stat="playing">…</b>Playing now</div>
+          </div>
+          <div class="likes">
+            <div class="likes-top"><span>👍 Like ratio</span><span data-stat="ratio">…</span></div>
+            <div class="bar"><i></i></div>
+          </div>
+          <a class="btn alt" href="https://www.roblox.com/games/72435842431675" target="_blank" rel="noopener">▶ Play now</a>
+        </div>
+      </article>
+    </div>
+    <div class="actions">
+      <a class="btn" href="https://bloxygames.com/pages/play-now">View all games →</a>
+    </div>
+  </section>
+
+  <!-- 4. About -->
+  <section>
+    <div class="block panel">
+      <h2>About Us</h2>
+      <p>Bloxy Games Studios is an independent Roblox game studio focused on fun, creative and engaging experiences that players love to replay and share with friends.</p>
+      <a class="btn alt" href="https://bloxygames.com/pages/about-us">More about us →</a>
+    </div>
+  </section>
+
+  <!-- 5. Review -->
+  <section id="reviews">
+    <h2>Player Reviews</h2>
+    <!-- Cards are built from the REVIEWS list in the script at the bottom of this file -->
+    <div class="reviews" id="reviewCards"></div>
+
+    <div class="block panel">
+      <h2>Leave a Review</h2>
+      <p>Played one of our games? Tell us what you think.</p>
+      <div class="trust">
+        <!-- TrustBox widget - Review Collector -->
+        <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6a0ca06b4776cdf5c93c5c3e" data-style-height="52px" data-style-width="100%">
+          <a href="https://www.trustpilot.com/review/bloxygames.com" target="_blank" rel="noopener">Trustpilot</a>
+        </div>
+        <!-- End TrustBox widget -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <a href="https://bloxygames.com/pages/about-us">About</a>
+    <a href="https://bloxygames.com/pages/play-now">Games</a>
+    <a href="https://bloxygames.com/pages/news">News</a>
+    <a href="https://bloxygames.com/pages/help-center">Help Center</a>
+    <a href="https://discordapp.com/invite/QET7v3FKjv">Discord</a>
+    <a href="https://bloxygames.com/pages/terms-of-service">Terms of Service</a>
+    <a href="https://bloxygames.com/pages/privacy-policy">Privacy Policy</a>
+  </div>
+  <p>© <span id="year">2026</span> Bloxy Games Studios</p>
+</footer>
+
+<script>
+  // ============ YOUR REVIEWS ============
+  // Fill these in with real reviews from your players (with their permission).
+  // stars: 1 to 5.  Leave "text" empty to show a placeholder card.
+  // To add more, copy a line and paste it underneath.
+  const REVIEWS = [
+    { name: "", game: "", stars: 0, text: "" },
+    { name: "", game: "", stars: 0, text: "" },
+    { name: "", game: "", stars: 0, text: "" }
+  ];
+  // ======================================
+
+  const cards = document.getElementById('reviewCards');
+  REVIEWS.forEach(r => {
+    const filled = r.text.trim() !== '';
+    const card = document.createElement('article');
+    card.className = 'block review' + (filled ? '' : ' empty');
+    const add = (tag, text, cls) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (cls) el.className = cls;
+      card.appendChild(el);
+      return el;
+    };
+    const n = filled ? Math.max(0, Math.min(5, Math.round(r.stars) || 0)) : 0;
+    if (!filled || n) {
+      add('div', filled ? '★'.repeat(n) + '☆'.repeat(5 - n) : '★★★★★', 'stars')
+        .setAttribute('aria-label', filled ? n + ' out of 5 stars' : 'No rating yet');
+    }
+    add('p', filled ? r.text : 'Your review could go here.');
+    add('footer', filled ? [r.name, r.game].filter(Boolean).join(' · ') : 'Coming soon');
+    cards.appendChild(card);
+  });
+
+  // Repeat the banner text so it loops smoothly
+  const ticker = document.getElementById('ticker');
+  ticker.innerHTML += ticker.innerHTML;
+  ticker.innerHTML += ticker.innerHTML;
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Floating blocks
+  const holder = document.getElementById('blocks');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('span');
+    const size = 20 + Math.random() * 45;
+    b.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;` +
+      `background:${i % 2 ? '#ff8a1f' : '#6fd0ff'};` +
+      `animation-duration:${14 + Math.random()*18}s;animation-delay:-${Math.random()*25}s`;
+    holder.appendChild(b);
+  }
+
+  // Count-up stats (starts when the number scrolls into view)
+  function countUp(el) {
+    if (calm) { el.textContent = (+el.dataset.count).toLocaleString('en-GB'); return; }
+    const start = performance.now();
+    cancelAnimationFrame(el.frame);
+    (function tick(now) {
+      const p = Math.max(0, Math.min((now - start) / 1400, 1));
+      el.textContent = Math.round(+el.dataset.count * p).toLocaleString('en-GB');
+      if (p < 1) el.frame = requestAnimationFrame(tick);
+    })(start);
+  }
+
+  // Load sections in as you scroll down
+  if ('IntersectionObserver' in window && !calm) {
+    const watcher = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).forEach((e, i) => {
+        const el = e.target;
+        el.style.transitionDelay = (i * 90) + 'ms';
+        el.classList.add('show');
+        el.querySelectorAll('[data-count]').forEach(countUp);
+        watcher.unobserve(el);
+        // Tidy up so hover effects aren't delayed afterwards
+        setTimeout(() => { el.style.transitionDelay = ''; }, 900);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('main h2, .intro, .hero, .stat, .game, #games .actions, .panel, .review')
+      .forEach(el => { el.classList.add('reveal'); watcher.observe(el); });
+  }
+
+  // ---- Live Roblox data ----
+  // The studio "Game visits" total adds up the visits of this user's public games.
+  const ROBLOX_USER_ID = '2252637241';
+
+  // Roblox blocks direct requests from other websites, so these go through public proxies.
+  // Each route is tried in order until one works.
+  const routes = [
+    url => url.replace('roblox.com', 'roproxy.com'),
+    url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+    url => 'https://corsproxy.io/?url=' + encodeURIComponent(url)
+  ];
+
+  async function getJSON(url) {
+    for (const route of routes) {
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), 7000);
+      try {
+        const res = await fetch(route(url), { signal: stop.signal });
+        if (res.ok) return await res.json();
+      } catch (e) { /* try the next route */ }
+      finally { clearTimeout(timer); }
+    }
+    throw new Error('All routes failed');
+  }
+
+  async function updateTotal() {
+    const el = document.getElementById('totalVisits');
+    try {
+      let total = 0, cursor = '';
+      do {
+        const page = await getJSON(`https://games.roblox.com/v2/users/${ROBLOX_USER_ID}/games?accessFilter=Public&limit=50&cursor=${encodeURIComponent(cursor)}`);
+        page.data.forEach(g => { total += g.placeVisits || 0; });
+        cursor = page.nextPageCursor || '';
+      } while (cursor);
+      el.dataset.count = total;
+      cancelAnimationFrame(el.frame);
+      el.textContent = total.toLocaleString('en-GB');
+    } catch (e) {
+      console.warn('Could not load total visits', e); // keeps the last number shown
+    }
+  }
+
+  const universes = {};
+  async function updateGame(card) {
+    const place = card.dataset.place;
+    const field = name => card.querySelector(`[data-stat="${name}"]`);
+    const fail = name => { if (field(name).textContent === '…') field(name).textContent = '–'; };
+    try {
+      if (!universes[place]) {
+        universes[place] = (await getJSON(`https://apis.roblox.com/universes/v1/places/${place}/universe`)).universeId;
+      }
+    } catch (e) {
+      ['visits', 'playing', 'ratio'].forEach(fail);
+      return;
+    }
+    const id = universes[place];
+    try {
+      const g = (await getJSON(`https://games.roblox.com/v1/games?universeIds=${id}`)).data[0];
+      field('visits').textContent = g.visits.toLocaleString('en-GB');
+      field('playing').textContent = g.playing.toLocaleString('en-GB');
+    } catch (e) { fail('visits'); fail('playing'); }
+    try {
+      const v = (await getJSON(`https://games.roblox.com/v1/games/votes?universeIds=${id}`)).data[0];
+      const votes = v.upVotes + v.downVotes;
+      const percent = votes ? Math.round(v.upVotes / votes * 100) : 0;
+      field('ratio').textContent = votes ? percent + '%' : 'No votes yet';
+      card.querySelector('.bar').classList.toggle('rated', votes > 0);
+      card.querySelector('.bar i').style.width = percent + '%';
+    } catch (e) { fail('ratio'); }
+  }
+
+  function refresh() {
+    updateTotal();
+    document.querySelectorAll('.game').forEach(updateGame);
+  }
+  refresh();
+  setInterval(refresh, 120000); // refresh every 2 minutes
+</script>
+</body>
+</html>

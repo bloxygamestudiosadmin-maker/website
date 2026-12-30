@@ -1,11 +1,225 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Page Not Found</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#168bd2">
+
+  <title>404 - Page Not Found | Bloxy Games Studios</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background: #168bd2;
+      color: white;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Blocky background */
+    .blocks {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .block {
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: #ff8c32;
+      opacity: 0.9;
+      transform: rotate(15deg);
+    }
+
+    .block:nth-child(1) {
+      top: -70px;
+      left: -50px;
+      width: 300px;
+      height: 300px;
+      background: #ff8c32;
+    }
+
+    .block:nth-child(2) {
+      top: 15%;
+      right: -90px;
+      background: #0866ad;
+      width: 300px;
+      height: 300px;
+    }
+
+    .block:nth-child(3) {
+      bottom: -120px;
+      left: 15%;
+      width: 350px;
+      height: 350px;
+      background: #f47b20;
+    }
+
+    .block:nth-child(4) {
+      bottom: 10%;
+      right: 15%;
+      background: #0866ad;
+    }
+
+    .block:nth-child(5) {
+      top: 45%;
+      left: -100px;
+      background: #ff9d4d;
+    }
+
+    .block:nth-child(6) {
+      top: -100px;
+      right: 25%;
+      background: #1477bb;
+    }
+
+    /* Main content */
+    .content {
+      padding: 30px;
+      max-width: 600px;
+      width: 100%;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: clamp(100px, 20vw, 170px);
+      font-weight: 900;
+      letter-spacing: -10px;
+      line-height: 1;
+      text-shadow: 7px 7px 0 rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin: 15px 0;
+      font-weight: 800;
+    }
+
+    p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    /* Homepage button */
+    .button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #ff8c32;
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 5px;
+      box-shadow: 0 5px 0 #c45d15;
+      transition: 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 #c45d15;
+    }
+
+    .button:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #c45d15;
+    }
+
+    /* BGS logo */
+    .bgs-logo {
+      display: block;
+      width: 160px;
+      max-width: 60%;
+      height: auto;
+      margin: 40px auto 0;
+      object-fit: contain;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 480px) {
+      h2 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+
+      .bgs-logo {
+        width: 130px;
+        margin-top: 35px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <h1>404 - Page Not Found</h1>
-  <p>Sorry, that page doesn't exist.</p>
-  <a href="/">Go back home</a>
+
+  <!-- Background blocks -->
+  <div class="blocks">
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+    <div class="block"></div>
+  </div>
+
+  <!-- 404 Content -->
+  <main class="content">
+
+    <h1>404</h1>
+
+    <h2>Page Not Found</h2>
+
+    <p>
+      Oops! Looks like you've taken a wrong turn.
+    </p>
+
+    <a href="/" class="button">
+      Back to Main Page
+    </a>
+
+    <!-- Bloxy Games Studios Logo -->
+<img
+  src="BGS%20Logo%20horizontal%202.png"
+  alt="Bloxy Games Studios"
+  class="bgs-logo"
+>
+
+  </main>
+
 </body>
 </html>

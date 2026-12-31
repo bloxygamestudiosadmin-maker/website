@@ -10,202 +10,85 @@
 <style>
   :root { --orange:#ff8a1f; --blue:#6fd0ff; --ink:#17233f; --white:#fff; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body {
-    font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); min-height:100vh;
+  body { font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); min-height:100vh; overflow-x:hidden;
     background:linear-gradient(135deg,#6fd0ff,#d4f1ff,#ffe0b3,#ffa94d,#ffe0b3,#6fd0ff);
-    background-size:400% 400%; animation:bgShift 18s ease-in-out infinite; overflow-x:hidden;
-  }
-  /* Colour-changing background */
-  @keyframes bgShift {
-    0%,100% { background-position:0% 50%; }
-    50%     { background-position:100% 50%; }
-  }
-  /* Stud pattern */
-  body::before {
-    content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
-    background-image:radial-gradient(circle, rgba(255,255,255,.35) 9px, transparent 10px);
-    background-size:44px 44px;
-  }
+    background-size:400% 400%; animation:bgShift 18s ease-in-out infinite; }
+  @keyframes bgShift { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+  body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background-image:radial-gradient(circle, rgba(255,255,255,.35) 9px, transparent 10px); background-size:44px 44px; }
   .blocks { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
-  .blocks span {
-    position:absolute; bottom:-90px; border:4px solid var(--ink); border-radius:8px;
-    opacity:.35; animation:rise linear infinite;
-  }
+  .blocks span { position:absolute; bottom:-90px; border:4px solid var(--ink); border-radius:8px; opacity:.35; animation:rise linear infinite; }
   @keyframes rise { to { transform:translateY(-120vh) rotate(360deg); } }
-
   .wrap { width:min(1040px, 100% - 32px); margin:0 auto; }
-  .block {
-    background:var(--white); border:4px solid var(--ink); border-radius:12px;
-    box-shadow:8px 8px 0 var(--ink);
-  }
+  .block { background:var(--white); border:4px solid var(--ink); border-radius:12px; box-shadow:8px 8px 0 var(--ink); }
   h1,h2,h3,.num { font-family:'Lilita One','Fredoka',sans-serif; font-weight:400; }
   h2 { font-size:clamp(2rem,5vw,2.8rem); text-align:center; margin-bottom:28px; }
-  section { padding:44px 0; }
-
-  /* Header */
+  section { padding:32px 0; }
   header { position:sticky; top:0; z-index:10; background:var(--white); border-bottom:4px solid var(--ink); }
   .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; flex-wrap:wrap; }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-family:'Lilita One',sans-serif; font-size:1.3rem; }
-  .brand img { height:52px; width:auto; }
+  .brand img { height:52px; }
   nav { display:flex; gap:8px; flex-wrap:wrap; }
-  nav a {
-    text-decoration:none; color:var(--ink); font-weight:700; padding:7px 14px;
-    border:3px solid var(--ink); border-radius:8px; background:var(--blue); box-shadow:3px 3px 0 var(--ink);
-  }
+  nav a { text-decoration:none; color:var(--ink); font-weight:700; padding:7px 14px; border:3px solid var(--ink); border-radius:8px; background:var(--blue); box-shadow:3px 3px 0 var(--ink); }
   nav a:nth-child(even) { background:var(--orange); }
-
-  /* Buttons */
-  .btn {
-    display:inline-block; text-decoration:none; color:var(--ink); font-weight:700; font-size:1.1rem;
-    padding:13px 24px; border:4px solid var(--ink); border-radius:10px;
-    background:var(--orange); box-shadow:5px 5px 0 var(--ink); transition:transform .12s, box-shadow .12s;
-  }
+  .btn { display:inline-block; text-decoration:none; text-align:center; color:var(--ink); font:700 1.1rem 'Fredoka',system-ui,sans-serif; cursor:pointer;
+    padding:13px 24px; border:4px solid var(--ink); border-radius:10px; background:var(--orange); box-shadow:5px 5px 0 var(--ink); }
   .btn.alt { background:var(--blue); }
-  .btn:hover, nav a:hover { transform:translate(-2px,-2px); box-shadow:7px 7px 0 var(--ink); }
-  .btn:active, nav a:active { transform:translate(4px,4px); box-shadow:1px 1px 0 var(--ink); }
-  a:focus-visible { outline:4px dashed var(--ink); outline-offset:4px; }
-  .actions { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
-
-  /* Hero */
-  .hero { text-align:center; padding:56px 0 36px; }
-  .hero h1 {
-    font-size:clamp(2.6rem,9vw,5.4rem); line-height:1.02; color:var(--white);
-    -webkit-text-stroke:10px var(--ink); paint-order:stroke fill; text-shadow:0 8px 0 var(--ink);
-  }
+  .btn:hover, nav a:hover { transform:translate(-2px,-2px); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:4px dashed var(--ink); outline-offset:4px; }
+  .hero { text-align:center; padding:44px 0 8px; }
+  .hero h1 { font-size:clamp(2.6rem,9vw,5.4rem); line-height:1.02; color:var(--white);
+    -webkit-text-stroke:10px var(--ink); paint-order:stroke fill; text-shadow:0 8px 0 var(--ink); }
   .hero h1 em { font-style:normal; color:var(--orange); display:block; }
-  .hero p { font-size:1.25rem; font-weight:600; margin:22px auto 28px; max-width:560px; }
-
-  /* Stats */
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-  .stat { text-align:center; padding:22px 10px; }
-  .stat:nth-child(1) { background:var(--orange); }
-  .stat:nth-child(2) { background:var(--blue); }
+  .total { max-width:380px; margin:0 auto; text-align:center; padding:20px; background:var(--blue); }
   .num { font-size:clamp(2.2rem,6vw,3.4rem); display:block; }
-  .stat small { font-size:1.05rem; font-weight:700; }
-
-  /* Games */
-  .games { display:grid; grid-template-columns:repeat(2,1fr); gap:30px; margin-bottom:34px; }
-  .game { overflow:hidden; display:flex; flex-direction:column; transition:transform .2s; }
-  .game:hover { transform:translateY(-6px); }
+  .total small { font-weight:700; font-size:1.1rem; }
+  .status { text-align:center; font-weight:600; margin-top:18px; }
+  .search { display:block; width:100%; max-width:505px; margin:0 auto 20px; font:600 1.1rem 'Fredoka',system-ui,sans-serif; color:var(--ink);
+    padding:13px 18px; background:var(--white); border:4px solid var(--ink); border-radius:10px; box-shadow:5px 5px 0 var(--ink); }
+  .filters { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:30px; }
+  .filters button { font:700 1rem 'Fredoka',system-ui,sans-serif; color:var(--ink); cursor:pointer; min-height:44px; padding:8px 20px;
+    background:var(--white); border:3px solid var(--ink); border-radius:8px; box-shadow:3px 3px 0 var(--ink); }
+  .filters button[aria-pressed="true"] { background:var(--orange); }
+  .games { display:grid; grid-template-columns:repeat(2,1fr); gap:30px; }
+  .game { overflow:hidden; display:flex; flex-direction:column; }
+  .game[hidden] { display:none; }
   .thumb { aspect-ratio:16/9; background:linear-gradient(135deg,var(--orange),var(--blue)); border-bottom:4px solid var(--ink); }
   .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
   .game-body { padding:20px; display:flex; flex-direction:column; gap:12px; flex:1; }
   .game h3 { font-size:1.7rem; }
-  .visits { align-self:flex-start; font-weight:700; background:#e6f7ff; border:3px solid var(--ink); border-radius:8px; padding:6px 12px; }
-  .game .btn { margin-top:auto; text-align:center; }
-
-  /* About + review */
-  .panel { padding:34px 26px; text-align:center; }
-  .panel p { max-width:620px; margin:0 auto 24px; font-size:1.15rem; line-height:1.6; }
-  .trust { max-width:460px; margin:0 auto; }
-
-  footer { background:var(--ink); color:var(--white); text-align:center; padding:28px 16px; margin-top:40px; }
-  footer a { color:var(--blue); margin:0 9px; font-weight:600; }
-  footer p { margin-top:12px; font-size:.9rem; }
-
-  /* Scrolling banner */
-  .ticker { background:var(--ink); color:var(--white); overflow:hidden; white-space:nowrap; border-bottom:4px solid var(--orange); }
-  .ticker div { display:inline-flex; animation:slide 24s linear infinite; }
-  .ticker span { padding:9px 0; font-weight:700; }
-  .ticker span::after { content:"■"; color:var(--orange); margin:0 28px; }
-  @keyframes slide { to { transform:translateX(-50%); } }
-
-  .intro { text-align:center; font-size:1.15rem; font-weight:600; margin:-18px 0 28px; }
-  section[id] { scroll-margin-top:90px; }
-  /* Load in as you scroll */
-  .reveal { opacity:0; translate:0 40px; }
-  .reveal.show { opacity:1; translate:0 0; transition:opacity .6s ease, translate .6s ease, transform .2s; }
-
-  /* Top game extras */
-  .thumb { position:relative; }
-  .rank { position:absolute; top:12px; left:12px; z-index:1; font-family:'Lilita One',sans-serif; font-size:1.2rem;
-    background:var(--orange); border:3px solid var(--ink); border-radius:8px; padding:4px 12px; box-shadow:3px 3px 0 var(--ink); }
+  .game .btn { margin-top:auto; }
   .tag { align-self:flex-start; font-size:.85rem; font-weight:700; background:var(--blue); border:3px solid var(--ink); border-radius:20px; padding:3px 12px; }
   .info { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .info div { border:3px solid var(--ink); border-radius:8px; background:#e6f7ff; padding:8px; text-align:center; font-size:.85rem; font-weight:600; }
+  .info div { border:3px solid var(--ink); border-radius:8px; background:#e6f7ff; padding:8px; text-align:center; font-weight:600; }
   .info b { display:block; font-size:1.35rem; overflow-wrap:anywhere; }
-  .likes { font-weight:700; }
-  .likes-top { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
-  .bar { height:18px; border:3px solid var(--ink); border-radius:20px; background:#d5dbe5; overflow:hidden; }
-  .bar i { display:block; height:100%; width:0; background:#39c46b; transition:width 1s ease; }
-  .bar.rated { background:#ff6b5e; }
-
-  .skip { position:absolute; left:-999px; background:var(--white); padding:10px; z-index:20; }
-  .skip:focus { left:8px; top:8px; }
-
-  /* Review cards */
-  .reviews { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-bottom:34px; }
-  .review { padding:22px; display:flex; flex-direction:column; gap:12px; overflow-wrap:anywhere; }
-  .review.empty { border-style:dashed; box-shadow:none; text-align:center; }
-  .stars { color:var(--orange); font-size:1.5rem; letter-spacing:3px; -webkit-text-stroke:1px var(--ink); }
-  .review.empty .stars { color:#c9d1dc; -webkit-text-stroke:0; }
-  .review footer { all:unset; margin-top:auto; font-weight:700; }
-
-  .foot { display:flex; justify-content:center; gap:8px 4px; flex-wrap:wrap; }
-
-  @media (max-width:800px) {
-    .reviews { grid-template-columns:1fr; }
-  }
-  @media (max-width:700px) {
-    .games { grid-template-columns:1fr; }
-    section { padding:32px 0; }
-    .hero { padding:36px 0 24px; }
-    .stats { gap:10px; }
-    .stat { padding:16px 4px; box-shadow:5px 5px 0 var(--ink); }
-    .num { font-size:clamp(1.6rem,8vw,2.4rem); }
-    .stat small { font-size:.8rem; }
-    .nav { justify-content:center; gap:8px; padding:8px 0; }
-    .brand img { height:40px; }
-    .brand span { font-size:1.1rem; }
-    nav { display:grid; grid-template-columns:repeat(4,auto); gap:6px; width:100%; }
-    nav a { text-align:center; padding:9px 4px; font-size:.85rem; display:flex; align-items:center; justify-content:center; }
-    header { position:static; }
-    section[id] { scroll-margin-top:0; }
-    .actions .btn, .panel .btn { width:100%; text-align:center; }
-  }
-  @media (prefers-reduced-motion:reduce) {
-    *, body { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
-    .blocks { display:none; }
-  }
-  /* Phone extras */
-  @media (max-width:700px) {
-    header { position:sticky; }
-    .brand { width:100%; justify-content:center; }
-    .brand img { height:34px; }
-    nav a { min-height:44px; }
-    section[id] { scroll-margin-top:115px; }
-    .btn { min-height:52px; }
-    .game .btn { width:100%; }
-    .blocks span:nth-child(n+7) { display:none; }
-    .foot { display:grid; grid-template-columns:1fr 1fr; }
-    .foot a { padding:11px 0; margin:0; }
-  }
-  /* Short screens, e.g. a phone turned sideways */
-  @media (max-height:500px) { header { position:static; } }
-
-  .page-title { text-align:center; padding:44px 0 8px; }
-  .total { max-width:380px; margin:0 auto; text-align:center; padding:20px; background:var(--blue); }
-  .total small { font-weight:700; font-size:1.1rem; }
-  .filters { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:30px; }
-  .filters button { font:inherit; font-weight:700; color:var(--ink); cursor:pointer; min-height:44px; padding:8px 20px;
-    background:var(--white); border:3px solid var(--ink); border-radius:8px; box-shadow:3px 3px 0 var(--ink); }
-  .filters button[aria-pressed="true"] { background:var(--orange); }
-  button.btn { font-family:inherit; cursor:pointer; }
-  .game[hidden] { display:none; }
-  .visit-box { border:3px solid var(--ink); border-radius:8px; background:#e6f7ff; padding:8px; text-align:center; font-weight:600; }
-  .visit-box b { display:block; font-size:1.5rem; }
-  .soon { max-width:505px; margin:0 auto; }
-  .mystery { display:flex; align-items:center; justify-content:center; font-family:'Lilita One',sans-serif; font-size:5rem; color:var(--white); background:var(--ink); }
-  .soon .game-body { text-align:center; }
+  .empty { text-align:center; font-weight:700; font-size:1.2rem; padding:24px; }
+  .soon { max-width:505px; margin:0 auto; text-align:center; }
   .soon .tag { align-self:center; }
+  .mystery { display:flex; align-items:center; justify-content:center; font-family:'Lilita One',sans-serif; font-size:5rem; color:var(--white); background:var(--ink); }
   dialog { margin:auto; width:min(520px,100% - 28px); max-height:90vh; overflow:auto; padding:26px 22px; color:var(--ink);
     border:4px solid var(--ink); border-radius:14px; box-shadow:8px 8px 0 var(--orange); text-align:center; }
   dialog::backdrop { background:rgba(23,35,63,.75); }
   dialog h2 { margin-bottom:14px; }
   dialog p { line-height:1.6; margin-bottom:16px; }
-  dialog .actions .btn { min-width:150px; }
+  .actions { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
   body:has(dialog[open]) { overflow:hidden; }
+  footer { background:var(--ink); color:var(--white); text-align:center; padding:28px 16px; margin-top:40px; }
+  footer a { color:var(--blue); margin:0 9px; font-weight:600; display:inline-block; padding:6px 0; }
+  footer p { margin-top:12px; font-size:.9rem; }
+  .skip { position:absolute; left:-999px; background:var(--white); padding:10px; z-index:20; }
+  .skip:focus { left:8px; top:8px; }
+  @media (max-width:700px) {
+    .games { grid-template-columns:1fr; }
+    .nav, .brand { justify-content:center; }
+    .brand { width:100%; font-size:1.1rem; }
+    .brand img { height:34px; }
+    nav { display:grid; grid-template-columns:repeat(4,auto); gap:6px; width:100%; }
+    nav a { display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; padding:9px 4px; font-size:.85rem; }
+    .game .btn { width:100%; }
+  }
+  @media (max-height:500px) { header { position:static; } }
+  @media (prefers-reduced-motion:reduce) { *, body { animation:none !important; } .blocks { display:none; } }
 </style>
 </head>
 <body>
@@ -219,7 +102,6 @@
       <img src="Bloxy%20Games%20studios%20logo.png" alt="Bloxy Games Studios logo">
       <span>Bloxy Games Studios</span>
     </a>
-    <!-- Header links: change the href to point somewhere else -->
     <nav>
       <a href="https://bloxygames.com/about">About</a>
       <a href="https://bloxygames.com">Home</a>
@@ -230,18 +112,18 @@
 </header>
 
 <main id="top" class="wrap">
-
-  <section class="hero page-title">
-    <h1>Our <em>Games</em></h1>
-  </section>
+  <section class="hero"><h1>Our <em>Games</em></h1></section>
 
   <section>
     <div class="block total"><span class="num" id="totalPlaying">…</span><small>Playing now</small></div>
+    <p class="status" id="status" role="status">Loading live numbers…</p>
   </section>
 
   <section>
+    <input class="search" id="search" type="search" placeholder="Search games" aria-label="Search games">
     <div class="filters" id="filters" role="group" aria-label="Filter by experience type"></div>
     <div class="games" id="gameList"></div>
+    <p class="block empty" id="noResults" hidden>No games found. Try another name.</p>
   </section>
 
   <section>
@@ -255,7 +137,6 @@
       </div>
     </article>
   </section>
-
 </main>
 
 <dialog id="popup" aria-labelledby="popTitle">
@@ -269,7 +150,7 @@
 </dialog>
 
 <footer>
-  <div class="foot">
+  <div>
     <a href="about.html">About</a>
     <a href="games.html">Games</a>
     <a href="https://bloxygames.com/news">News</a>
@@ -284,7 +165,6 @@
 <script>
   // ============ YOUR GAMES ============
   // To add a game, copy one block. New "type" words get their own filter button.
-  // Add release dates inside release: "", for example "12 March 2026".
   const GAMES = [
     {
       place: "125825115569418",
@@ -305,19 +185,16 @@
   ];
   // ====================================
 
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = id => document.getElementById(id);
+  $('year').textContent = new Date().getFullYear();
 
   // Floating blocks
-  const holder = document.getElementById('blocks');
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 12; i++) {
     const b = document.createElement('span');
     const size = 20 + Math.random() * 45;
-    b.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;` +
-      `background:${i % 2 ? '#ff8a1f' : '#6fd0ff'};` +
+    b.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;background:${i % 2 ? '#ff8a1f' : '#6fd0ff'};` +
       `animation-duration:${14 + Math.random()*18}s;animation-delay:-${Math.random()*25}s`;
-    holder.appendChild(b);
+    $('blocks').appendChild(b);
   }
 
   // Popup
@@ -332,7 +209,7 @@
     popup.showModal();
   }
   $('popClose').onclick = () => popup.close();
-  popup.onclick = e => {   // tapping outside the box closes it
+  popup.onclick = e => {   // only taps outside the box close it
     const r = popup.getBoundingClientRect();
     if (e.target === popup && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) popup.close();
   };
@@ -341,92 +218,126 @@
     '', 'Join the Discord', 'https://discordapp.com/invite/QET7v3FKjv');
 
   // Game cards
-  GAMES.forEach(g => {
+  const cards = GAMES.map(g => {
     const card = document.createElement('article');
     card.className = 'block game';
-    card.dataset.place = g.place;
-    card.dataset.type = g.type;
     card.innerHTML = `
       <div class="thumb"><img src="${g.image}" alt="${g.name} thumbnail" loading="lazy" onerror="this.remove()"></div>
       <div class="game-body">
         <span class="tag">${g.type}</span>
         <h3>${g.name}</h3>
-        <div class="visit-box"><b data-stat="visits">…</b>Total visits</div>
+        <div class="info">
+          <div><b data-stat="playing">…</b>Playing now</div>
+          <div><b data-stat="visits">…</b>Total visits</div>
+        </div>
         <button class="btn" type="button">View</button>
       </div>`;
     card.querySelector('button').onclick = () => openPopup(g.name, g.description,
       'Released: ' + (g.release || 'date to be added'), '▶ Play now', 'https://www.roblox.com/games/' + g.place);
     $('gameList').appendChild(card);
+    return { g, card };
   });
 
-  // Filter buttons
+  // Search and filters work together
+  let activeType = 'All';
+  function applyFilters() {
+    const words = $('search').value.trim().toLowerCase();
+    cards.forEach(({ g, card }) => {
+      card.hidden = !(g.name.toLowerCase().includes(words) && (activeType === 'All' || g.type === activeType));
+    });
+    $('noResults').hidden = cards.some(c => !c.card.hidden);
+  }
+  $('search').oninput = applyFilters;
+
   ['All', ...new Set(GAMES.map(g => g.type))].forEach(type => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = type;
     b.setAttribute('aria-pressed', type === 'All');
     b.onclick = () => {
+      activeType = type;
       $('filters').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-      document.querySelectorAll('#gameList .game').forEach(c => { c.hidden = type !== 'All' && c.dataset.type !== type; });
+      applyFilters();
     };
     $('filters').appendChild(b);
   });
 
-  // Load sections in as you scroll down
-  if ('IntersectionObserver' in window && !calm) {
-    const watcher = new IntersectionObserver(entries => {
-      entries.filter(e => e.isIntersecting).forEach(e => { e.target.classList.add('show'); watcher.unobserve(e.target); });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('main h2, .total, .filters, .game').forEach(el => { el.classList.add('reveal'); watcher.observe(el); });
-  }
-
   // ---- Live Roblox data ----
-  // Roblox blocks direct requests from other websites, so these go through public proxies.
-  // Each route is tried in order until one works.
+  // Roblox blocks direct requests from websites, so these go through public proxies.
+  // All routes are asked at once and the first good answer wins.
   const routes = [
     url => url.replace('roblox.com', 'roproxy.com'),
     url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
     url => 'https://corsproxy.io/?url=' + encodeURIComponent(url)
   ];
 
-  async function getJSON(url) {
-    for (const route of routes) {
+  function getJSON(url, isGood) {
+    return Promise.any(routes.map(async route => {
       const stop = new AbortController();
-      const timer = setTimeout(() => stop.abort(), 7000);
+      const timer = setTimeout(() => stop.abort(), 6000);
       try {
-        const res = await fetch(route(url), { signal: stop.signal });
-        if (res.ok) return await res.json();
-      } catch (e) { /* try the next route */ }
-      finally { clearTimeout(timer); }
-    }
-    throw new Error('All routes failed');
+        const res = await fetch(route(url), { signal: stop.signal, cache: 'no-store' });
+        const data = res.ok && await res.json();
+        if (!data || !isGood(data)) throw new Error('Bad answer');
+        return data;
+      } finally { clearTimeout(timer); }
+    }));
   }
 
-  const universes = {};
-  async function updateGame(card) {
-    const place = card.dataset.place;
-    const visits = card.querySelector('[data-stat="visits"]');
-    try {
-      if (!universes[place]) {
-        universes[place] = (await getJSON(`https://apis.roblox.com/universes/v1/places/${place}/universe`)).universeId;
-      }
-      const g = (await getJSON(`https://games.roblox.com/v1/games?universeIds=${universes[place]}`)).data[0];
-      visits.textContent = g.visits.toLocaleString('en-GB');
-      return g.playing;
-    } catch (e) {
-      if (visits.textContent === '…') visits.textContent = '–';
-      return null;
+  // Remember results in the visitor's browser so numbers appear instantly next time
+  const load = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
+  const ids = load('bgs-ids');
+  const stats = load('bgs-stats');
+
+  function show() {
+    cards.forEach(({ g, card }) => {
+      const s = stats[g.place];
+      if (!s) return;
+      card.querySelector('[data-stat="playing"]').textContent = s.playing.toLocaleString('en-GB');
+      card.querySelector('[data-stat="visits"]').textContent = s.visits.toLocaleString('en-GB');
+    });
+    if (GAMES.every(g => stats[g.place])) {
+      $('totalPlaying').textContent = GAMES.reduce((sum, g) => sum + stats[g.place].playing, 0).toLocaleString('en-GB');
     }
   }
 
+  let busy = false;
   async function refresh() {
-    const counts = await Promise.all([...document.querySelectorAll('#gameList .game')].map(updateGame));
-    // Only show a total if every game loaded, so it is never too low
-    $('totalPlaying').textContent = counts.every(n => typeof n === 'number')
-      ? counts.reduce((a, b) => a + b, 0).toLocaleString('en-GB') : '–';
+    if (busy) return;
+    busy = true;
+    try {
+      // Each game's universe ID is looked up once, then remembered
+      await Promise.allSettled(GAMES.filter(g => !ids[g.place]).map(async g => {
+        const data = await getJSON(`https://apis.roblox.com/universes/v1/places/${g.place}/universe`, d => d.universeId);
+        ids[g.place] = data.universeId;
+      }));
+      save('bgs-ids', ids);
+      // One request fetches every game
+      const wanted = GAMES.map(g => ids[g.place]).filter(Boolean);
+      const { data } = await getJSON(`https://games.roblox.com/v1/games?universeIds=${wanted.join(',')}`,
+        d => Array.isArray(d.data) && d.data.length);
+      let updated = 0;
+      GAMES.forEach(g => {
+        const found = data.find(d => d.id === ids[g.place]);
+        if (found) { stats[g.place] = { playing: found.playing, visits: found.visits }; updated++; }
+      });
+      if (updated < GAMES.length) throw new Error('Some games missing');
+      save('bgs-stats', stats);
+      $('status').textContent = 'Updated at ' + new Date().toLocaleTimeString('en-GB');
+    } catch (e) {
+      $('status').textContent = 'Couldn’t update the live numbers. Trying again shortly.';
+      document.querySelectorAll('[data-stat], #totalPlaying').forEach(el => { if (el.textContent === '…') el.textContent = '–'; });
+    } finally {
+      show();
+      busy = false;
+    }
   }
+
+  show();
   refresh();
-  setInterval(refresh, 120000); // refresh every 2 minutes
+  setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 </script>
 </body>
 </html>

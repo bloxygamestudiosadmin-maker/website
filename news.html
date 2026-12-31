@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News | Bloxy Games Studios</title>
+<meta name="description" content="The latest announcements, posts and videos from Bloxy Games Studios.">
+<link rel="icon" href="Bloxy%20Games%20studios%20logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --orange:#ff8a1f; --blue:#6fd0ff; --ink:#17233f; --white:#fff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Fredoka',system-ui,sans-serif; color:var(--ink); min-height:100vh; overflow-x:hidden;
+    background:linear-gradient(135deg,#6fd0ff,#d4f1ff,#ffe0b3,#ffa94d,#ffe0b3,#6fd0ff);
+    background-size:400% 400%; animation:bgShift 18s ease-in-out infinite; }
+  @keyframes bgShift { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+  body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background-image:radial-gradient(circle, rgba(255,255,255,.35) 9px, transparent 10px); background-size:44px 44px; }
+  .blocks { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; }
+  .blocks span { position:absolute; bottom:-90px; border:4px solid var(--ink); border-radius:8px; opacity:.35; animation:rise linear infinite; }
+  @keyframes rise { to { transform:translateY(-120vh) rotate(360deg); } }
+  .wrap { width:min(1040px, 100% - 32px); margin:0 auto; }
+  .block { background:var(--white); border:4px solid var(--ink); border-radius:12px; box-shadow:8px 8px 0 var(--ink); }
+  h1,h2,h3 { font-family:'Lilita One','Fredoka',sans-serif; font-weight:400; }
+  h2 { font-size:clamp(2rem,5vw,2.8rem); text-align:center; margin-bottom:28px; }
+  section { padding:32px 0; }
+  header { position:sticky; top:0; z-index:10; background:var(--white); border-bottom:4px solid var(--ink); }
+  .nav { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-family:'Lilita One',sans-serif; font-size:1.3rem; }
+  .brand img { height:52px; }
+  nav { display:flex; gap:8px; flex-wrap:wrap; }
+  nav a { text-decoration:none; color:var(--ink); font-weight:700; padding:7px 14px; border:3px solid var(--ink); border-radius:8px; background:var(--blue); box-shadow:3px 3px 0 var(--ink); }
+  nav a:nth-child(even) { background:var(--orange); }
+  .btn { display:inline-block; text-decoration:none; color:var(--ink); font-weight:700; font-size:1.1rem; text-align:center;
+    padding:13px 24px; border:4px solid var(--ink); border-radius:10px; background:var(--orange); box-shadow:5px 5px 0 var(--ink); }
+  .btn.alt { background:var(--blue); }
+  .btn:hover, nav a:hover { transform:translate(-2px,-2px); }
+  a:focus-visible { outline:4px dashed var(--ink); outline-offset:4px; }
+  .actions { display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+  .hero { text-align:center; padding:56px 0 20px; }
+  .hero h1 { font-size:clamp(2.6rem,9vw,5.4rem); line-height:1.02; color:var(--white);
+    -webkit-text-stroke:10px var(--ink); paint-order:stroke fill; text-shadow:0 8px 0 var(--ink); }
+  .hero h1 em { font-style:normal; color:var(--orange); display:block; }
+  .panel { padding:34px 26px; }
+  .posts { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px; }
+  .post { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:12px; overflow-wrap:anywhere; }
+  .post video, .post img { width:100%; aspect-ratio:16/9; object-fit:cover; border:3px solid var(--ink); border-radius:8px; }
+  .post .btn { margin-top:auto; }
+  .tag { font-size:.85rem; font-weight:700; background:var(--blue); border:3px solid var(--ink); border-radius:20px; padding:3px 12px; }
+  .no-posts { text-align:center; padding:34px 20px; font-size:1.3rem; font-weight:700; }
+  footer { background:var(--ink); color:var(--white); text-align:center; padding:28px 16px; margin-top:40px; }
+  footer a { color:var(--blue); margin:0 9px; font-weight:600; display:inline-block; padding:6px 0; }
+  footer p { margin-top:12px; font-size:.9rem; }
+  .skip { position:absolute; left:-999px; background:var(--white); padding:10px; z-index:20; }
+  .skip:focus { left:8px; top:8px; }
+  @media (max-width:700px) {
+    .nav, .brand { justify-content:center; }
+    .brand { width:100%; font-size:1.1rem; }
+    .brand img { height:34px; }
+    nav { display:grid; grid-template-columns:repeat(4,auto); gap:6px; width:100%; }
+    nav a { display:flex; align-items:center; justify-content:center; text-align:center; min-height:44px; padding:9px 4px; font-size:.85rem; }
+    .actions .btn { width:100%; }
+  }
+  @media (max-height:500px) { header { position:static; } }
+  @media (prefers-reduced-motion:reduce) { *, body { animation:none !important; } .blocks { display:none; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#top">Skip to content</a>
+<div class="blocks" id="blocks" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="Bloxy%20Games%20studios%20logo.png" alt="Bloxy Games Studios logo">
+      <span>Bloxy Games Studios</span>
+    </a>
+    <nav>
+      <a href="https://bloxygames.com/about">About</a>
+      <a href="https://bloxygames.com/games">Games</a>
+      <a href="https://bloxygames.com/help">Help Center</a>
+      <a href="https://bloxygames.com">Home</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+  <section class="hero">
+    <h1>Studio <em>News</em></h1>
+  </section>
+
+  <section aria-labelledby="latest">
+    <h2 id="latest">Latest posts</h2>
+    <div id="posts"><p class="block no-posts">No Posts yet.</p></div>
+  </section>
+
+  <section>
+    <div class="block panel">
+      <h2>Follow us</h2>
+      <div class="actions">
+        <a class="btn" href="https://www.tiktok.com/@bloxygamestuidos" target="_blank" rel="noopener">TikTok</a>
+        <a class="btn alt" href="https://x.com/Bloxygamestudio" target="_blank" rel="noopener">X</a>
+        <a class="btn" href="https://discord.com/invite/QET7v3FKjv" target="_blank" rel="noopener">Discord server</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <a href="https://bloxygames.com/about">About</a>
+    <a href="https://bloxygames.com/games">Games</a>
+    <a href="https://bloxygames.com/news">News</a>
+    <a href="https://bloxygames.com/help">Help Center</a>
+    <a href="https://discord.com/invite/QET7v3FKjv">Discord</a>
+    <a href="https://bloxygames.com/terms">Terms of Service</a>
+    <a href="https://bloxygames.com/privacy">Privacy Policy</a>
+  </div>
+  <p>© <span id="year">2026</span> Bloxy Games Studios</p>
+</footer>
+
+<script>
+  // ADD YOUR POSTS HERE. The 3 with the newest dates are shown.
+  // To add one, copy the example between the [ ] and remove the // marks.
+  const POSTS = [
+    // {
+    //   title: "Our new update is out",
+    //   date: "2027-01-15",          // year-month-day
+    //   type: "Announcement",        // Announcement, Post or Video
+    //   text: "A short description.",
+    //   link: "https://x.com/Bloxygamestudio",
+    //   image: "",                   // optional picture file
+    //   video: ""                    // optional video file, e.g. "trailer.mp4"
+    // },
+  ];
+
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  const newest = [...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+  if (newest.length) {
+    const list = make('div', 'posts');
+    for (const p of newest) {
+      const card = make('article', 'block post');
+      if (p.video) {
+        const v = make('video');
+        v.src = p.video; v.controls = true; v.preload = 'metadata';
+        if (p.image) v.poster = p.image;
+        card.append(v);
+      } else if (p.image) {
+        const img = make('img');
+        img.src = p.image; img.alt = '';
+        card.append(img);
+      }
+      const when = new Date(p.date + 'T00:00').toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
+      card.append(make('span', 'tag', p.type), make('h3', '', p.title), make('small', '', when), make('p', '', p.text));
+      if (p.link) {
+        const a = make('a', 'btn', p.type === 'Video' ? 'Watch video' : 'Read post');
+        a.href = p.link; a.target = '_blank'; a.rel = 'noopener';
+        card.append(a);
+      }
+      list.append(card);
+    }
+    document.getElementById('posts').replaceChildren(list);
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Floating blocks
+  const holder = document.getElementById('blocks');
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('span');
+    const size = 20 + Math.random() * 45;
+    b.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;` +
+      `background:${i % 2 ? '#ff8a1f' : '#6fd0ff'};` +
+      `animation-duration:${14 + Math.random()*18}s;animation-delay:-${Math.random()*25}s`;
+    holder.appendChild(b);
+  }
+</script>
+</body>
+</html>

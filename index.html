@@ -221,7 +221,7 @@
   <!-- 1. Title and picture -->
   <section class="hero">
     <h1>Bloxy Games <em>Studios</em></h1>
-    <p>Roblox obbies, horror adventures and more. Jump in and play.</p>
+    <p>Classic Roblox games made for players who miss the chaos. Jump in to our Obbies, Horrors stories and Adventure games.</p>
     <div class="actions">
       <a class="btn" href="#games">Play our games</a>
       <a class="btn alt" href="https://discordapp.com/invite/QET7v3FKjv" target="_blank" rel="noopener">Join our Discord</a>
@@ -408,82 +408,104 @@
   }
 
   // ---- Live Roblox data ----
-  // The studio "Game visits" total adds up the visits of this user's public games.
   const ROBLOX_USER_ID = '2252637241';
-
-  // Roblox blocks direct requests from other websites, so these go through public proxies.
-  // Each route is tried in order until one works.
   const routes = [
     url => url.replace('roblox.com', 'roproxy.com'),
     url => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
     url => 'https://corsproxy.io/?url=' + encodeURIComponent(url)
   ];
 
-  async function getJSON(url) {
-    for (const route of routes) {
+  // Asks all routes at once; the first good answer wins
+  function getJSON(url, isGood = d => Array.isArray(d.data)) {
+    return Promise.any(routes.map(async route => {
       const stop = new AbortController();
-      const timer = setTimeout(() => stop.abort(), 7000);
+      const timer = setTimeout(() => stop.abort(), 6000);
       try {
-        const res = await fetch(route(url), { signal: stop.signal });
-        if (res.ok) return await res.json();
-      } catch (e) { /* try the next route */ }
-      finally { clearTimeout(timer); }
+        const res = await fetch(route(url), { signal: stop.signal, cache: 'no-store' });
+        const data = res.ok && await res.json();
+        if (!data || !isGood(data)) throw new Error('Bad answer');
+        return data;
+      } finally { clearTimeout(timer); }
+    }));
+  }
+
+  const load = key => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} };
+  const ids = load('bgs-ids'), stats = load('bgs-stats'), votes = load('bgs-votes'), studio = load('bgs-total');
+  const gameCards = [...document.querySelectorAll('.game[data-place]')];
+
+  function show() {
+    gameCards.forEach(card => {
+      const place = card.dataset.place, s = stats[place], v = votes[place];
+      const field = name => card.querySelector(`[data-stat="${name}"]`);
+      if (s) {
+        field('visits').textContent = s.visits.toLocaleString('en-GB');
+        field('playing').textContent = s.playing.toLocaleString('en-GB');
+      }
+      if (v) {
+        const all = v.up + v.down, percent = all ? Math.round(v.up / all * 100) : 0;
+        field('ratio').textContent = all ? percent + '%' : 'No votes yet';
+        card.querySelector('.bar').classList.toggle('rated', all > 0);
+        card.querySelector('.bar i').style.width = percent + '%';
+      }
+    });
+    if (studio.visits !== undefined) {
+      const el = document.getElementById('totalVisits');
+      el.dataset.count = studio.visits;
+      cancelAnimationFrame(el.frame);
+      el.textContent = studio.visits.toLocaleString('en-GB');
     }
-    throw new Error('All routes failed');
   }
 
   async function updateTotal() {
-    const el = document.getElementById('totalVisits');
-    try {
-      let total = 0, cursor = '';
-      do {
-        const page = await getJSON(`https://games.roblox.com/v2/users/${ROBLOX_USER_ID}/games?accessFilter=Public&limit=50&cursor=${encodeURIComponent(cursor)}`);
-        page.data.forEach(g => { total += g.placeVisits || 0; });
-        cursor = page.nextPageCursor || '';
-      } while (cursor);
-      el.dataset.count = total;
-      cancelAnimationFrame(el.frame);
-      el.textContent = total.toLocaleString('en-GB');
-    } catch (e) {
-      console.warn('Could not load total visits', e); // keeps the last number shown
-    }
+    let total = 0, cursor = '';
+    do {
+      const page = await getJSON(`https://games.roblox.com/v2/users/${ROBLOX_USER_ID}/games?accessFilter=Public&limit=50&cursor=${encodeURIComponent(cursor)}`);
+      page.data.forEach(g => { total += g.placeVisits || 0; });
+      cursor = page.nextPageCursor || '';
+    } while (cursor);
+    studio.visits = total;
+    save('bgs-total', studio);
+    show();
   }
 
-  const universes = {};
-  async function updateGame(card) {
-    const place = card.dataset.place;
-    const field = name => card.querySelector(`[data-stat="${name}"]`);
-    const fail = name => { if (field(name).textContent === '…') field(name).textContent = '–'; };
-    try {
-      if (!universes[place]) {
-        universes[place] = (await getJSON(`https://apis.roblox.com/universes/v1/places/${place}/universe`)).universeId;
-      }
-    } catch (e) {
-      ['visits', 'playing', 'ratio'].forEach(fail);
-      return;
-    }
-    const id = universes[place];
-    try {
-      const g = (await getJSON(`https://games.roblox.com/v1/games?universeIds=${id}`)).data[0];
-      field('visits').textContent = g.visits.toLocaleString('en-GB');
-      field('playing').textContent = g.playing.toLocaleString('en-GB');
-    } catch (e) { fail('visits'); fail('playing'); }
-    try {
-      const v = (await getJSON(`https://games.roblox.com/v1/games/votes?universeIds=${id}`)).data[0];
-      const votes = v.upVotes + v.downVotes;
-      const percent = votes ? Math.round(v.upVotes / votes * 100) : 0;
-      field('ratio').textContent = votes ? percent + '%' : 'No votes yet';
-      card.querySelector('.bar').classList.toggle('rated', votes > 0);
-      card.querySelector('.bar i').style.width = percent + '%';
-    } catch (e) { fail('ratio'); }
+  async function updateGames() {
+    await Promise.allSettled(gameCards.map(c => c.dataset.place).filter(p => !ids[p]).map(async place => {
+      const data = await getJSON(`https://apis.roblox.com/universes/v1/places/${place}/universe`, d => d.universeId);
+      ids[place] = data.universeId;
+    }));
+    save('bgs-ids', ids);
+    const wanted = gameCards.map(c => ids[c.dataset.place]).filter(Boolean).join(',');
+    if (!wanted) return;
+    // One request for all games, one for all votes
+    const apply = async (url, store, key, pick) => {
+      const { data } = await getJSON(url);
+      gameCards.forEach(c => {
+        const place = c.dataset.place;
+        const found = data.find(d => d.id === ids[place]);
+        if (found) store[place] = pick(found);
+      });
+      save(key, store);
+      show();
+    };
+    await Promise.allSettled([
+      apply(`https://games.roblox.com/v1/games?universeIds=${wanted}`, stats, 'bgs-stats', d => ({ playing: d.playing, visits: d.visits })),
+      apply(`https://games.roblox.com/v1/games/votes?universeIds=${wanted}`, votes, 'bgs-votes', d => ({ up: d.upVotes, down: d.downVotes }))
+    ]);
   }
 
-  function refresh() {
-    updateTotal();
-    document.querySelectorAll('.game').forEach(updateGame);
+  let busy = false;
+  async function refresh() {
+    if (busy) return;
+    busy = true;
+    await Promise.allSettled([updateTotal(), updateGames()]);
+    document.querySelectorAll('.game [data-stat]').forEach(el => { if (el.textContent === '…') el.textContent = '–'; });
+    busy = false;
   }
+
+  show();
   refresh();
-  setInterval(refresh, 120000); // refresh every 2 minutes
+  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
 </script>
 </body>
 </html>

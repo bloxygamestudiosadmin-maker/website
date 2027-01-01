@@ -32,6 +32,18 @@
   footer p { margin-top:12px; font-size:.9rem; }
   @media (max-width:700px) { .nav { justify-content:center; } .brand img { height:34px; } nav { justify-content:center; } }
   @media (prefers-reduced-motion:reduce) { body { animation:none; } }
+  #countdown { margin-bottom:32px; }
+  #countdown h2 { font:400 1.8rem 'Lilita One',sans-serif; margin-bottom:16px; }
+  .clock { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; font-weight:700; }
+  .clock div { background:var(--orange); border:3px solid var(--ink); border-radius:10px; padding:12px 2px; }
+  .clock b { display:block; font-size:clamp(1.6rem,8vw,2.6rem); font-variant-numeric:tabular-nums; }
+  .job { margin-bottom:20px; }
+  .apply, .close { font:700 1.1rem 'Fredoka',sans-serif; color:var(--ink); cursor:pointer; background:var(--orange); border:3px solid var(--ink); border-radius:8px; padding:10px 22px; margin-top:14px; }
+  dialog { margin:auto; width:min(700px,100% - 20px); padding:16px; text-align:center; color:var(--ink); border:4px solid var(--ink); border-radius:14px; }
+  dialog::backdrop { background:rgba(23,35,63,.75); }
+  dialog h2 { font:400 1.6rem 'Lilita One',sans-serif; margin-bottom:10px; }
+  dialog iframe { display:block; width:100%; height:65vh; border:0; }
+  dialog a { color:var(--ink); display:block; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -53,8 +65,14 @@
 
 <main>
   <h1>Careers</h1>
-  <!-- When you have a job to advertise, replace this line -->
-  <p class="panel">No Open Jobs available</p>
+  <section id="countdown">
+    <h2>Open positions go live in</h2>
+    <div class="clock">
+      <div><b id="d">0</b>Days</div><div><b id="h">0</b>Hours</div><div><b id="m">0</b>Mins</div><div><b id="s">0</b>Secs</div>
+    </div>
+    <p><br>3 January 2027 at 12:00 (UK time)</p>
+  </section>
+  <div id="jobs"><p class="panel">No Open Jobs available</p></div>
 </main>
 
 <footer>
@@ -71,5 +89,54 @@
   <p>© 2027 Bloxy Games Studios</p>
 </footer>
 
+<dialog id="popup" aria-labelledby="formTitle">
+  <h2 id="formTitle"></h2>
+  <iframe id="formFrame" title="Job application form"></iframe>
+  <a id="formTab" target="_blank" rel="noopener">Form not loading? Open it in a new tab</a>
+  <form method="dialog"><button class="close">Close</button></form>
+</dialog>
+
+<script>
+  // ADD YOUR JOBS HERE. They appear when the countdown ends.
+  const JOBS = [
+    { title: "Discord Moderator", text: "Help keep our Discord server friendly and safe.",
+      link: "https://docs.google.com/forms/d/e/1FAIpQLSdPbz0ZS5mosTR_u3EZPNaqmglFUP_7192DZbZLnWRvTFmP1A/viewform" },
+  ];
+
+  const OPENS = Date.parse('2027-01-03T12:00:00Z'); // midday UK time
+  function openForm(job) {
+    document.getElementById('formTitle').textContent = job.title;
+    document.getElementById('formFrame').src = job.link + '?embedded=true';
+    document.getElementById('formTab').href = job.link;
+    document.getElementById('popup').showModal();
+  }
+  let timer;
+  function tick() {
+    const left = Math.ceil((OPENS - Date.now()) / 1000);
+    if (left > 0) {
+      const parts = { d: left / 86400, h: left / 3600 % 24, m: left / 60 % 60, s: left % 60 };
+      for (const id in parts) document.getElementById(id).textContent = Math.floor(parts[id]);
+      return;
+    }
+    clearInterval(timer);
+    document.getElementById('countdown').hidden = true;
+    if (!JOBS.length) return;
+    document.getElementById('jobs').replaceChildren(...JOBS.map(j => {
+      const card = document.createElement('article');
+      card.className = 'panel job';
+      const title = document.createElement('h2'), text = document.createElement('p'), a = document.createElement('button');
+      title.textContent = j.title;
+      text.textContent = j.text;
+      a.textContent = 'Apply now';
+      a.type = 'button';
+      a.className = 'apply';
+      a.onclick = () => openForm(j);
+      card.append(title, text, a);
+      return card;
+    }));
+  }
+  timer = setInterval(tick, 1000);
+  tick();
+</script>
 </body>
 </html>

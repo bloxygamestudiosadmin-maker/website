@@ -70,7 +70,7 @@
     <div class="clock">
       <div><b id="d">0</b>Days</div><div><b id="h">0</b>Hours</div><div><b id="m">0</b>Mins</div><div><b id="s">0</b>Secs</div>
     </div>
-    <p><br>3 January 2027 at 12:00 (UK time)</p>
+    <p><br>2 January 2027 at 12:00 (UK time)</p>
   </section>
   <div id="jobs"><p class="panel">No Open Jobs available</p></div>
 </main>
@@ -103,7 +103,7 @@
       link: "https://docs.google.com/forms/d/e/1FAIpQLSdPbz0ZS5mosTR_u3EZPNaqmglFUP_7192DZbZLnWRvTFmP1A/viewform" },
   ];
 
-  const OPENS = Date.parse('2027-01-03T12:00:00Z'); // midday UK time
+  const OPENS = Date.parse('2027-01-02T12:00:00Z'); // midday UK time
   function openForm(job) {
     document.getElementById('formTitle').textContent = job.title;
     document.getElementById('formFrame').src = job.link + '?embedded=true';

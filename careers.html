@@ -44,6 +44,15 @@
   dialog h2 { font:400 1.6rem 'Lilita One',sans-serif; margin-bottom:10px; }
   dialog iframe { display:block; width:100%; height:65vh; border:0; }
   dialog a { color:var(--ink); display:block; margin-top:8px; }
+  .search { width:100%; font:600 1.1rem 'Fredoka',sans-serif; color:var(--ink); padding:13px 18px; border:4px solid var(--ink); border-radius:10px; box-shadow:5px 5px 0 var(--ink); }
+  .count { font-weight:700; margin:18px 0; }
+  .job { text-align:left; padding:24px; font-size:1.05rem; font-weight:400; line-height:1.5; }
+  .job[hidden], .panel[hidden] { display:none; }
+  .job h2 { font:400 1.8rem 'Lilita One',sans-serif; margin:10px 0 6px; }
+  .job h3 { font-size:1.1rem; margin:14px 0 4px; }
+  .job ul { padding-left:22px; }
+  .tag { display:inline-block; font-size:.85rem; font-weight:700; background:var(--blue); border:3px solid var(--ink); border-radius:20px; padding:2px 12px; }
+  .job .apply { width:100%; }
 </style>
 </head>
 <body>
@@ -58,6 +67,7 @@
       <a href="https://bloxygames.com/about">About</a>
       <a href="https://bloxygames.com/games">Games</a>
       <a href="https://bloxygames.com/help">Help Center</a>
+      <a href="https://bloxygames.com/news">News</a>
       <a href="https://bloxygames.com">Home</a>
     </nav>
   </div>
@@ -70,7 +80,7 @@
     <div class="clock">
       <div><b id="d">0</b>Days</div><div><b id="h">0</b>Hours</div><div><b id="m">0</b>Mins</div><div><b id="s">0</b>Secs</div>
     </div>
-    <p><br>2 January 2027 at 12:00 (UK time)</p>
+    <p><br>3 January 2027 at 12:00 (UK time)</p>
   </section>
   <div id="jobs"><p class="panel">No Open Jobs available</p></div>
 </main>
@@ -99,16 +109,34 @@
 <script>
   // ADD YOUR JOBS HERE. They appear when the countdown ends.
   const JOBS = [
-    { title: "Discord Moderator", text: "Help keep our Discord server friendly and safe.",
+    { title: "Discord Moderator", team: "Community", icon: "🛡️",
+      text: "Keep our Discord server friendly and safe by guiding members and dealing with rule-breaking fairly.",
+      needs: ["Know how Discord and its moderation tools work", "Stay calm and fair in disagreements", "Be active regularly"],
       link: "https://docs.google.com/forms/d/e/1FAIpQLSdPbz0ZS5mosTR_u3EZPNaqmglFUP_7192DZbZLnWRvTFmP1A/viewform" },
+    { title: "Support Agent", team: "Player Support", icon: "🎧",
+      text: "Help players with questions and problems, and pass bugs and serious reports on to the team.",
+      needs: ["Write clearly and politely", "Be patient when solving problems", "Know our games, or be willing to learn"],
+      link: "https://docs.google.com/forms/d/e/1FAIpQLSfjLjUO9x7OMyUqDdDKaW5axzgbwqpc3V8iJrB1Eki4awvPnQ/viewform" },
   ];
 
-  const OPENS = Date.parse('2027-01-02T12:00:00Z'); // midday UK time
+  const OPENS = Date.parse('2027-01-03T12:00:00Z'); // midday UK time
   function openForm(job) {
     document.getElementById('formTitle').textContent = job.title;
     document.getElementById('formFrame').src = job.link + '?embedded=true';
     document.getElementById('formTab').href = job.link;
     document.getElementById('popup').showModal();
+  }
+  const search = Object.assign(document.createElement('input'), { type: 'search', className: 'search', placeholder: 'Search jobs' });
+  search.setAttribute('aria-label', 'Search jobs');
+  const count = Object.assign(document.createElement('p'), { className: 'count' });
+  const none = Object.assign(document.createElement('p'), { className: 'panel', textContent: 'No jobs match your search.' });
+  const cards = [];
+  function filter() {
+    const q = search.value.trim().toLowerCase();
+    cards.forEach(c => { c.card.hidden = !c.words.includes(q); });
+    const n = cards.filter(c => !c.card.hidden).length;
+    count.textContent = n + (n === 1 ? ' open position' : ' open positions');
+    none.hidden = n > 0;
   }
   let timer;
   function tick() {
@@ -121,19 +149,18 @@
     clearInterval(timer);
     document.getElementById('countdown').hidden = true;
     if (!JOBS.length) return;
-    document.getElementById('jobs').replaceChildren(...JOBS.map(j => {
+    document.getElementById('jobs').replaceChildren(search, count, ...JOBS.map(j => {
       const card = document.createElement('article');
       card.className = 'panel job';
-      const title = document.createElement('h2'), text = document.createElement('p'), a = document.createElement('button');
-      title.textContent = j.title;
-      text.textContent = j.text;
-      a.textContent = 'Apply now';
-      a.type = 'button';
-      a.className = 'apply';
-      a.onclick = () => openForm(j);
-      card.append(title, text, a);
+      card.innerHTML = `<span class="tag">${j.icon} ${j.team}</span><h2>${j.title}</h2><p>${j.text}</p>
+        <h3>What you’ll need</h3><ul>${j.needs.map(x => `<li>${x}</li>`).join('')}</ul>
+        <button type="button" class="apply">Apply now →</button>`;
+      card.querySelector('button').onclick = () => openForm(j);
+      cards.push({ card, words: [j.title, j.team, j.text, ...j.needs].join(' ').toLowerCase() });
       return card;
-    }));
+    }), none);
+    search.oninput = filter;
+    filter();
   }
   timer = setInterval(tick, 1000);
   tick();

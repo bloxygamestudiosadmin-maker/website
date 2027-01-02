@@ -313,19 +313,56 @@
 
 </main>
 
-<footer>
-  <div class="foot">
-    <a href="https://bloxygames.com/about">About</a>
-    <a href="https://bloxygames.com/games">Games</a>
-    <a href="https://bloxygames.com/news">News</a>
-    <a href="https://bloxygames.com/help">Help Center</a>
-    <a href="https://bloxygames.com/careers">Careers</a>
-    <a href="https://discordapp.com/invite/QET7v3FKjv">Discord</a>
-    <a href="https://bloxygames.com/terms">Terms of Service</a>
-    <a href="https://bloxygames.com/privacy">Privacy Policy</a>
+<!-- BGS FOOTER START -->
+<style>
+  footer.bgs-footer { background:#17233f; color:#fff; padding:36px 16px 20px; margin-top:40px; text-align:left; font-family:'Fredoka',system-ui,sans-serif; border-top:4px solid #ff8a1f; }
+  .bgs-footer .bgs-grid { max-width:1040px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; gap:24px; }
+  .bgs-footer a { display:inline-flex; align-items:center; margin:0; padding:5px 0; color:#fff; font-weight:600; text-decoration:none; }
+  .bgs-footer a:hover { color:#6fd0ff; }
+  .bgs-footer a:focus-visible { outline:3px dashed #6fd0ff; }
+  .bgs-footer h4 { color:#ff8a1f; font-size:1.1rem; margin:0 0 8px; }
+  .bgs-footer .bgs-brand { gap:10px; font:1.8rem 'Lilita One',sans-serif; }
+  .bgs-footer .bgs-brand img { height:52px; }
+  .bgs-footer .bgs-social { display:flex; gap:12px; margin-top:16px; }
+  .bgs-footer .bgs-social a { width:48px; height:48px; padding:0; justify-content:center; border-radius:50%; background:#6fd0ff; color:#17233f; border:3px solid #fff; font-weight:700; }
+  .bgs-footer .bgs-social a:hover { background:#ff8a1f; }
+  .bgs-footer .bgs-pages { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; justify-items:start; align-content:start; }
+  .bgs-footer .bgs-pages h4 { grid-column:1 / -1; }
+  .bgs-footer .bgs-legal { display:flex; flex-direction:column; align-items:flex-end; }
+  .bgs-footer .bgs-copy { text-align:center; margin:24px 0 0; font-size:.85rem; }
+  @media (max-width:700px) {
+    .bgs-footer .bgs-grid { grid-template-columns:1fr; }
+    .bgs-footer .bgs-legal { align-items:flex-start; }
+  }
+</style>
+<footer class="bgs-footer">
+  <div class="bgs-grid">
+    <div>
+      <a class="bgs-brand" href="https://bloxygames.com"><img src="Bloxy%20Games%20studios%20logo.png" alt="Bloxy Games Studios logo">BGS</a>
+      <div class="bgs-social">
+        <a href="https://www.tiktok.com/@bloxygamestuidos" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">TT</a>
+        <a href="https://x.com/Bloxygamestudio" target="_blank" rel="noopener" aria-label="X" title="X">X</a>
+        <a href="https://discord.com/invite/QET7v3FKjv" target="_blank" rel="noopener" aria-label="Discord" title="Discord">DC</a>
+      </div>
+    </div>
+    <div class="bgs-pages">
+      <h4>Pages</h4>
+      <a href="https://bloxygames.com">Home</a>
+      <a href="https://bloxygames.com/about">About</a>
+      <a href="https://bloxygames.com/games">Games</a>
+      <a href="https://bloxygames.com/news">News</a>
+      <a href="https://bloxygames.com/careers">Careers</a>
+      <a href="https://bloxygames.com/help">Help Center</a>
+    </div>
+    <div class="bgs-legal">
+      <h4>Legal</h4>
+      <a href="https://bloxygames.com/terms">Terms of Service</a>
+      <a href="https://bloxygames.com/privacy">Privacy Policy</a>
+    </div>
   </div>
-  <p>© <span id="year">2026</span> Bloxy Games Studios</p>
+  <p class="bgs-copy">© 2027 Bloxy Games Studios</p>
 </footer>
+<!-- BGS FOOTER END -->
 
 <script>
   // ============ YOUR REVIEWS ============
